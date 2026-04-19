@@ -1,0 +1,49 @@
+var score = 0;
+var lives = 3;
+var gameSpeed = 10;
+onEvent("button1", "click", function( ) {
+  score = 0;
+  lives = 3;
+  setText("label1", "Score: 0");
+  setText("label2", "Lives: 3");
+  setPosition("image2", 140, 300);
+  timedLoop(100, function() {
+    setPosition("image1", getXPosition("image1"), getYPosition("image1") + gameSpeed);
+    if (getYPosition("image1") >= 290 && Math.abs(getXPosition("image1") - getXPosition("image2")) < 40) {
+      score++;
+      playSound("sound://category_achievements/bubbly_game_achievement_sound.mp3", false);
+      setText("label1", "Score: " + score);
+      setPosition("image1", randomNumber(20, 280), 0);
+      if (score != 0 && score % 5 == 0) {
+        gameSpeed = gameSpeed+5;
+      }
+    }
+    if (getYPosition("image1") > 340) {
+      lives--;
+      playSound("sound://category_alerts/cartoon_negative_bling.mp3", false);
+      setText("label2", "Lives: " + lives);
+      setPosition("image1", randomNumber(20, 280), 0);
+    }
+    if (lives <= 0) {
+      setScreen("screen2");
+      setText("label4", "Final Score: " + score);
+      stopTimedLoop();
+    }
+  });
+});
+onEvent("screen1", "keydown", function(event) {
+  if (event.key == "Left") {
+    setPosition("image2", getXPosition("image2") - 20, 280);
+  }
+});
+onEvent("screen1", "keydown", function(event) {
+  if (event.key == "Right") {
+    setPosition("image2", getXPosition("image2") + 20, 280);
+  }
+});
+onEvent("button4", "click", function( ) {
+  setScreen("screen1");
+  lives = 3;
+  score = 0;
+  gameSpeed = 10;
+});
